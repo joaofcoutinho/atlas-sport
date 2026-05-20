@@ -86,13 +86,15 @@ export function Navbar() {
 
         {/* CTA + hambúrguer */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => openPicker()}
-            className="btn-gold hidden sm:inline-flex"
-          >
-            Pedir Agora
-          </button>
+          <div className="hidden lg:block">
+            <button
+              type="button"
+              onClick={() => openPicker()}
+              className="btn-gold"
+            >
+              Pedir Agora
+            </button>
+          </div>
           <button
             type="button"
             aria-label="Abrir menu"

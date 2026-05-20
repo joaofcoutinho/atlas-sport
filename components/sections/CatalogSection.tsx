@@ -65,16 +65,26 @@ export function CatalogSection() {
             <SearchIcon />
           </span>
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar em todo o catálogo (ex: Flamengo, Lakers, Brasil)"
-            className="w-full rounded-lg border border-ink/20 bg-transparent py-3 pl-10 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-ink2 focus:border-ink"
+            placeholder="Buscar time, seleção ou franquia…"
+            className="w-full rounded-lg border border-ink/20 bg-transparent py-3 pl-10 pr-11 text-sm text-ink outline-none transition-colors placeholder:text-ink2 focus:border-ink"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Limpar busca"
+              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-ink/10 text-sm text-ink2 transition-colors hover:bg-ink/20 hover:text-ink"
+            >
+              ✕
+            </button>
+          )}
         </div>
 
-        {/* Abas de categoria */}
-        <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-ink/12">
+        {/* Categorias — chips roláveis no mobile, quebra de linha no desktop */}
+        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((cat) => {
             const isActive = category === cat.id && !isSearching
             return (
@@ -82,14 +92,18 @@ export function CatalogSection() {
                 key={cat.id}
                 type="button"
                 onClick={() => setCategory(cat.id)}
-                className={`-mb-px flex items-center gap-1.5 border-b-2 pb-3 text-sm font-medium transition-colors ${
+                className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'border-blue text-ink'
-                    : 'border-transparent text-ink2 hover:text-ink'
+                    ? 'border-blue bg-blue text-white'
+                    : 'border-ink/15 text-ink2 hover:border-ink/40 hover:text-ink'
                 }`}
               >
                 {cat.label}
-                <span className="text-[0.62rem] text-ink2">{cat.count}</span>
+                <span
+                  className={`text-[0.66rem] ${isActive ? 'text-white/75' : 'text-ink2'}`}
+                >
+                  {cat.count}
+                </span>
               </button>
             )
           })}

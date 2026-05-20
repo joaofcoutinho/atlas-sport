@@ -20,7 +20,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/10 bg-bg">
-      <div className="container-x grid gap-12 py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-[1.6fr_1fr_1fr]">
+      <div className="container-x grid gap-12 pb-14 pt-28 sm:grid-cols-2 sm:py-16 lg:grid-cols-[1.6fr_1fr_1fr]">
         {/* Marca */}
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-2.5">

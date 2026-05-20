@@ -42,7 +42,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
         <span className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-white/65">
           {category.sub}
         </span>
-        <h3 className="font-display text-[2rem] leading-[0.95] text-white">
+        <h3 className="font-display text-[1.4rem] leading-[1] text-white sm:text-[2rem] sm:leading-[0.95]">
           {category.label}
         </h3>
         <span className="mt-2 flex items-center gap-1.5 text-[0.8rem] font-semibold text-white">

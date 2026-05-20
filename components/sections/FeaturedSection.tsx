@@ -9,7 +9,7 @@ export function FeaturedSection() {
         <SectionHeading
           index="02"
           label="Mais pedidos"
-          title="Seleções em alta"
+          title="Mantos em Alta"
           subtitle="Fotos reais dos mantos mais desejados da temporada. Deslize o carrossel e toque para montar o seu pedido."
           theme="dark"
         />
