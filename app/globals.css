@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ATLAS SPORTS — design tokens
+   ============================================================ */
+:root {
+  /* superfícies escuras */
+  --bg: #0b0b0b;
+  --bg2: #121212;
+  --bg3: #1c1c1c;
+  /* superfícies claras */
+  --paper: #f2f0ea;
+  --paper2: #e7e3d9;
+  --ink: #17140f;
+  --ink2: #5f5b52;
+  /* acento */
+  --blue: #0e52f6;
+  --blue2: #0a3fc4;
+  /* compat: aliases antigos */
+  --gold: #0e52f6;
+  --gold2: #0a3fc4;
+  --green: #00b85f;
+  --white: #f0ede8;
+  --gray: #8a867e;
+  --radius: 12px;
+  --nav-h: 70px;
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c2c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue);
+}
+
+/* ============================================================
+   Tipografia
+   ============================================================ */
+.font-display {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Animações
+   ============================================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalInDesktop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.reveal-1 {
+  animation-delay: 0.04s;
+}
+.reveal-2 {
+  animation-delay: 0.12s;
+}
+.reveal-3 {
+  animation-delay: 0.2s;
+}
+.reveal-4 {
+  animation-delay: 0.28s;
+}
+.reveal-5 {
+  animation-delay: 0.36s;
+}
+.reveal-6 {
+  animation-delay: 0.44s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.section-pad {
+  padding: clamp(72px, 10vw, 132px) 0;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   Botões — planos, sem sombra nem lift
+   ============================================================ */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 13px 24px;
+  border-radius: var(--radius);
+  transition: background 0.2s ease;
+}
+.btn-gold:hover {
+  background: var(--blue2);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid currentColor;
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 12px 23px;
+  border-radius: var(--radius);
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.btn-outline:hover {
+  opacity: 1;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #1faf54;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 13px 20px;
+  border-radius: var(--radius);
+  transition: background 0.2s ease;
+}
+.btn-wa:hover {
+  background: #1c9c4b;
+}
+
+.btn-wa-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid currentColor;
+  color: #1faf54;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  transition: background 0.2s ease;
+}
+.btn-wa-outline:hover {
+  background: rgba(31, 175, 84, 0.1);
+}
+
+/* Link de ação com seta */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+  transition: gap 0.2s ease;
+}
+.cta-link:hover {
+  gap: 10px;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+/* ============================================================
+   OrderModal
+   ============================================================ */
+.modal-overlay {
+  animation: overlayIn 0.2s ease both;
+}
+.modal-panel {
+  animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (min-width: 640px) {
+  .modal-panel {
+    animation: modalInDesktop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
